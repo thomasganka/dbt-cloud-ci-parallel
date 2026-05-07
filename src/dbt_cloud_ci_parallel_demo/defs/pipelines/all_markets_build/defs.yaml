@@ -1,0 +1,25 @@
+type: dbt_cloud_ci_parallel_demo.components.dbt_cloud_ci_job_component.DbtCloudCIJobComponent
+
+attributes:
+  pipeline_name: all_markets_build
+  dbt_cloud_account_id: 12345
+  dbt_cloud_ci_job_id: 678901
+  # Each market becomes one parallel branch in the job graph. dbt Cloud CI
+  # jobs allow concurrent runs of the same job, so all 5 fan out together.
+  markets:
+    - uk
+    - de
+    - fr
+    - it
+    - es
+  # Name of the entry in your `selectors.yml` that excludes views from
+  # `dbt run` but keeps tests on those views.
+  selector: build_with_view_tests
+  var_name: market
+  cron_schedule: "0 */6 * * *"
+  poll_interval_seconds: 30
+  poll_timeout_seconds: 1800
+  api_retry:
+    max_retries: 3
+    delay_seconds: 10
+  enable_failure_alerter: true
